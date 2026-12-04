@@ -3,7 +3,7 @@ import java.util.Scanner;
 
 public class AddItem {
 
-    static ArrayList<Item> inventory = new ArrayList<>();
+    public static ArrayList<Item> inventory = new ArrayList<>();
     static Scanner input = new Scanner(System.in);
 
     public static void addItem() {
@@ -14,8 +14,20 @@ public class AddItem {
         int id = input.nextInt();
         input.nextLine();
 
+        for (Item item : inventory) {
+            if (item.getId() == id) {
+                System.out.println("Item ID already exists!");
+                return;
+            }
+        }
+
         System.out.print("Enter Item Name: ");
         String name = input.nextLine();
+
+        if (name.trim().isEmpty()) {
+            System.out.println("Item name cannot be empty!");
+            return;
+        }
 
         System.out.print("Enter Quantity: ");
         int quantity = input.nextInt();
@@ -29,32 +41,12 @@ public class AddItem {
         }
 
         Item newItem = new Item(id, name, quantity, price);
-
         inventory.add(newItem);
 
         System.out.println("\nItem added successfully!");
+        System.out.println("Item ID: " + id);
         System.out.println("Item Name: " + name);
         System.out.println("Quantity: " + quantity);
         System.out.printf("Price: %.2f%n", price);
-    }
-
-    public static void main(String[] args) {
-        addItem();
-    }
-
-    static class Item {
-
-        int id;
-        String name;
-        int quantity;
-        double price;
-
-        public Item(int id, String name,
-                    int quantity, double price) {
-            this.id = id;
-            this.name = name;
-            this.quantity = quantity;
-            this.price = price;
-        }
     }
 }
